@@ -5,6 +5,15 @@
 /* images (an array) replaces image when a post has several photos; they are shown uncropped, one after another. */
 window.HC_NEWS = [
   {
+    id: 6, cat: 'Exhibitions', date: '2026.12',
+    title: 'Gangwon AX Festa 2026: AI skin, scalp and nailfold capillary analysis on show',
+    images: ['../assets/img/ax-festa-2026-booth.jpg', '../assets/img/ax-festa-2026-demo.jpg', '../assets/img/ax-festa-2026-talk.jpg'],
+    body: [
+      'At Gangwon AX Festa 2026 we presented our AI-based DERMA READER skin and scalp analysis and nailfold capillary analysis services. At the booth we gave live demos of the whole process, from capture to AI analysis and results, with our measurement devices connected to mobile and desktop applications.',
+      'In a talk at the festival, CEO Taeho Lim presented our product development and verification process and shared a case that tracked wellness changes through regular measurements.'
+    ]
+  },
+  {
     id: 5, cat: 'Partnerships', date: '2026.11',
     title: 'MOU signed with PSPLUS: aesthetic and digital healthcare systems partnership',
     images: ['../assets/img/mou-psplus.jpg', '../assets/img/mou-psplus-signing.jpg'],

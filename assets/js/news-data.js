@@ -11,6 +11,15 @@
    피에스플러스 건 출처: 2026.11.13 업무협약서(제3조 협력사항)와 기념사진 · 서명 사진. */
 window.HC_NEWS = [
   {
+    id: 6, cat: '전시회', date: '2026.12',
+    title: '2026 강원 AX 페스타 참가, 피부/두피 · 손톱주름 모세혈관 AI 분석 서비스 시연',
+    images: ['assets/img/ax-festa-2026-booth.jpg', 'assets/img/ax-festa-2026-demo.jpg', 'assets/img/ax-festa-2026-talk.jpg'],
+    body: [
+      '2026 강원 AX 페스타에 참가해 AI 기반 DERMA READER 피부/두피 분석과 손톱주름 모세혈관 분석 서비스를 선보였습니다. 부스에서는 측정 기기와 모바일 · 데스크톱 애플리케이션을 연결해 촬영부터 AI 분석, 결과 확인까지 이어지는 과정을 시연했습니다.',
+      '발표 세션에서는 임태호 대표이사가 제품 개발과 검증 과정을 소개하고, 주기적인 측정을 통해 웰니스 변화를 추적한 사례를 제시했습니다.'
+    ]
+  },
+  {
     id: 5, cat: '협력', date: '2026.11',
     title: '(주)피에스플러스 업무협약 체결, 피부미용 · 디지털 헬스케어 시스템 협력',
     images: ['assets/img/mou-psplus.jpg', 'assets/img/mou-psplus-signing.jpg'],
