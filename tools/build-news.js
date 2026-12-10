@@ -80,6 +80,22 @@ function describe(post) {
 
 const imagesOf = (post) => (post.images && post.images.length ? post.images : (post.image ? [post.image] : []));
 
+/* JPEG · PNG 파일의 가로 · 세로 픽셀 크기를 읽습니다. 한 줄에 나란히 놓는 사진들의 높이를 맞추는 데 씁니다. */
+function imageSize(file) {
+  const b = fs.readFileSync(file);
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff || b[i + 1] === 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  throw new Error(path.relative(ROOT, file) + ': 사진 크기를 읽지 못했습니다(JPEG · PNG만 됩니다).');
+}
+
 function render(lang, post, older, newer, sh, hasOther) {
   const pageUrl = ORIGIN + '/' + lang.dir + 'news/' + post.id + '.html';
   const listUrl = ORIGIN + '/' + lang.dir + 'news.html';
@@ -87,7 +103,8 @@ function render(lang, post, older, newer, sh, hasOther) {
   const enUrl = ORIGIN + '/en/news/' + post.id + '.html';
   const imgs = imagesOf(post);
   const full = !!(post.images && post.images.length);
-  const ogImage = imgs.length ? new URL(imgs[0], listUrl).href : DEFAULT_OG_IMAGE;
+  const firstImg = imgs.flat()[0];
+  const ogImage = firstImg ? new URL(firstImg, listUrl).href : DEFAULT_OG_IMAGE;
   const desc = describe(post);
   const title = post.title + ' | ' + lang.site;
 
@@ -100,8 +117,17 @@ function render(lang, post, older, newer, sh, hasOther) {
     ? sh.header.replace(/(<a class="lang-btn[^"]*" href=")[^"]*(")/g, '$1' + otherHref + '$2')
     : sh.header;
 
-  const covers = imgs.map((src) =>
-    '      <div class="cover' + (full ? ' full' : '') + '"><img src="../' + esc(src) + '" alt="' + esc(post.title) + '"></div>').join('\n');
+  const cover = (src, style) =>
+    '<div class="cover' + (full ? ' full' : '') + '"' + (style || '') + '><img src="../' + esc(src) + '" alt="' + esc(post.title) + '"></div>';
+  /* images 안의 배열은 한 줄에 나란히 놓습니다. --r(가로/세로 비율)만큼 폭을 나눠 가져 높이가 같아집니다. */
+  const covers = imgs.map((item) => {
+    if (!Array.isArray(item)) return '      ' + cover(item);
+    const cells = item.map((src) => {
+      const { w, h } = imageSize(path.join(ROOT, lang.dir, src));
+      return '        ' + cover(src, ' style="--r: ' + (w / h).toFixed(4) + '"');
+    });
+    return '      <div class="cover-row">\n' + cells.join('\n') + '\n      </div>';
+  }).join('\n');
   let body = (post.body || []).map((t) => '        <p>' + esc(t) + '</p>').join('\n');
   if (post.link) body += '\n        <p class="source"><a class="text-link" href="' + esc(post.link) + '" target="_blank" rel="noopener">' + lang.source + ' →</a></p>';
 

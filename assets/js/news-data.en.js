@@ -2,14 +2,15 @@
    After editing, run `node tools/build-news.js` from the repo root to regenerate the post pages and sitemap.xml.
    cat is one of 'Grants' | 'IP' | 'Partnerships' | 'Exhibitions' | 'Certification' | 'Products' | 'Press'.
    image paths are relative to the en/ pages (../assets/img/...); leave it out to show the post without an image; link adds a source link under the body. */
-/* images (an array) replaces image when a post has several photos; they are shown uncropped, one after another. */
+/* images (an array) replaces image when a post has several photos; they are shown uncropped, one after another.
+   A nested array inside images puts those photos side by side at equal height (stacked on narrow screens). */
 window.HC_NEWS = [
   {
-    id: 6, cat: 'Exhibitions', date: '2026.12',
+    id: 6, cat: 'Exhibitions', date: '2026.11',
     title: 'Gangwon AX Festa 2026: AI skin, scalp and nailfold capillary analysis on show',
-    images: ['../assets/img/ax-festa-2026-booth.jpg', '../assets/img/ax-festa-2026-demo.jpg', '../assets/img/ax-festa-2026-talk.jpg'],
+    images: [['../assets/img/ax-festa-2026-booth.jpg', '../assets/img/ax-festa-2026-demo.jpg'], '../assets/img/ax-festa-2026-talk.jpg'],
     body: [
-      'At Gangwon AX Festa 2026 we presented our AI-based DERMA READER skin and scalp analysis and nailfold capillary analysis services. At the booth we gave live demos of the whole process, from capture to AI analysis and results, with our measurement devices connected to mobile and desktop applications.',
+      'At Gangwon AX Festa 2026, held on 26–27 November, we presented our AI-based DERMA READER skin and scalp analysis and nailfold capillary analysis services. At the booth we gave live demos of the whole process, from capture to AI analysis and results, with our measurement devices connected to mobile and desktop applications.',
       'In a talk at the festival, CEO Taeho Lim presented our product development and verification process and shared a case that tracked wellness changes through regular measurements.'
     ]
   },

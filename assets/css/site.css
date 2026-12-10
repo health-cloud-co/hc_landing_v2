@@ -657,6 +657,9 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 .article .cover.contain img { object-fit: contain; }
 .article .cover.full img { display: block; height: auto; }
 .article .cover.full:has(+ .cover) { margin-bottom: 16px; }
+.article .cover-row { display: flex; gap: 16px; margin-bottom: 48px; }
+.article .cover-row > .cover.full { flex: var(--r, 1) 1 0; min-width: 0; margin-bottom: 0; }
+.article .cover-row:has(+ .cover), .article .cover.full:has(+ .cover-row) { margin-bottom: 16px; }
 .article .body { display: flex; flex-direction: column; gap: 24px; }
 .article .body p { font-size: 17px; line-height: 1.9; color: var(--body); text-wrap: pretty; }
 .article .body ul { display: flex; flex-direction: column; gap: 10px; padding-left: 18px; list-style: disc; font-size: 16px; line-height: 1.8; color: var(--body); }
@@ -727,6 +730,8 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
   .monitor { gap: 40px; }
   .article { padding-top: 40px; padding-bottom: 64px; }
   .article .cover img { height: 240px; }
+  .article .cover-row { flex-direction: column; }
+  .article .cover-row > .cover.full { flex: none; }
   .media img { height: 260px; }
 }
 @media (max-width: 480px) {

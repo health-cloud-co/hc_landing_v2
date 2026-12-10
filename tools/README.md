@@ -21,6 +21,7 @@ Posts live in two data files. Per-post pages are generated; never edit them by h
   title: '…',
   image: 'assets/img/photo.jpg',   // one photo, cropped to a wide cover
   // images: ['a.jpg', 'b.jpg'],   // several photos, uncropped (use instead of image)
+  // images: [['a.jpg', 'b.jpg'], 'c.jpg'],   // a nested array puts a and b side by side at equal height
   link: 'https://…',               // optional source link under the body
   body: ['paragraph 1', 'paragraph 2']   // paragraph 1 is also the search/share description
 }
