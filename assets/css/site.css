@@ -266,6 +266,7 @@ a.lang-btn:hover { color: var(--white); border-color: var(--white); }
 .proof-item .tag.pending { color: #9FB4C8; }
 .proof-item .tag.trademark { color: #FF8A73; }
 .proof-item .tag.copyright { color: var(--yellow); }
+.proof-item .tag.paper { color: #7FD6A8; }
 html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 .proof-item .tag.grant { color: #FF8A73; }
 /* Grants card: rows hang off a vertical rail; a big dot and the year mark the first row of each year, small dots the rest */
@@ -278,10 +279,19 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 .proof-item.tl.first .yr::before { left: 0; top: .15em; width: 10px; height: 10px; background: #FF8A73; box-shadow: 0 0 0 3px var(--navy-2); }
 .proof-item.tl .name, .proof-item.tl .ref { grid-column: 2; }
 .proof-item .name { flex: 1 1 160px; min-width: 0; font-size: 15px; font-weight: 500; color: var(--white); }
+.proof-item .note { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--gray); }
 .proof-item .ref { font-family: var(--mono); font-size: 13px; color: var(--gray); }
-.proof-more { overflow: hidden; max-height: 0; transition: max-height .45s cubic-bezier(.2, .7, .2, 1); }
+/* Too narrow for the number beside the name: put it under the name, as in the grants card */
+.proof-body { container-type: inline-size; }
+@container (max-width: 380px) {
+  .proof-item:not(.tl) { display: grid; grid-template-columns: 52px minmax(0, 1fr); }
+  html[lang="en"] .proof-item:not(.tl) { grid-template-columns: 74px minmax(0, 1fr); }
+  .proof-item:not(.tl) .ref { grid-column: 2; }
+}
+/* --proof-h: collapsed list height shared by both cards (site.js reads it too) */
+.proof-list { --proof-h: 600px; overflow: hidden; max-height: var(--proof-h); transition: max-height .45s cubic-bezier(.2, .7, .2, 1); }
 .proof-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(180deg, transparent, var(--navy-2) 85%); pointer-events: none; }
-.proof-card.open .proof-fade, .proof-card.static .proof-fade, .proof-card.nomore .proof-fade { display: none; }
+.proof-card.open .proof-fade, .proof-card.nomore .proof-fade { display: none; }
 .proof-more-wrap { display: flex; justify-content: center; padding-top: 20px; }
 .proof-more-wrap[hidden] { display: none; }
 .proof-toggle { cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; font: 600 14px var(--font); color: var(--yellow); background: transparent; border: 1px solid rgba(255, 212, 0, .5); border-radius: var(--radius); transition: background .2s, border-color .2s; }
@@ -717,6 +727,7 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
   .hero-grid.solution .slider-view { height: 300px; }
   .proof { padding: 72px 0; }
   .proof-grid { grid-template-columns: minmax(0, 1fr); }
+  .proof-list { --proof-h: 480px; }
   .proof-head .num { font-size: 56px; }
   .news-row { grid-template-columns: 90px minmax(0, 1fr) 24px; gap: 12px; }
   .news-row .date { grid-column: 1; grid-row: 1; }

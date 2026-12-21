@@ -10,7 +10,7 @@
     ko: {
       image: function (k) { return k + '번 이미지'; },
       ipSub: function (c) {
-        return [['patent', '특허'], ['pending', '출원'], ['trademark', '상표'], ['copyright', '저작권']]
+        return [['patent', '특허'], ['pending', '출원'], ['trademark', '상표'], ['copyright', '저작권'], ['paper', '논문']]
           .filter(function (k) { return c[k[0]]; }).map(function (k) { return k[1] + ' ' + c[k[0]]; }).join(' · ');
       },
       more: '더보기', less: '접기',
@@ -36,7 +36,7 @@
     en: {
       image: function (k) { return 'Image ' + k; },
       ipSub: function (c) {
-        return [['patent', 'patent', 'patents'], ['pending', 'filed', 'filed'], ['trademark', 'trademark', 'trademarks'], ['copyright', 'copyright', 'copyrights']]
+        return [['patent', 'patent', 'patents'], ['pending', 'filed', 'filed'], ['trademark', 'trademark', 'trademarks'], ['copyright', 'copyright', 'copyrights'], ['paper', 'paper', 'papers']]
           .filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + (c[k[0]] === 1 ? k[1] : k[2]); }).join(' · ');
       },
       more: 'Show more', less: 'Show less',
@@ -553,21 +553,19 @@
     var root = $('[data-proof]');
     var data = window.HC_PROOF;
     if (!root || !data) return;
-    var VISIBLE = 4;
     // Grants hang off a vertical rail: the year prints once per group (cont = same year as the row above)
     function row(it, cont) {
       var tl = it.type === 'grant';
       return '<div class="proof-item' + (tl ? ' tl' + (cont ? '' : ' first') : '') + '">' +
         (tl ? '<span class="yr">' + (cont ? '' : esc(it.tag || '')) + '</span>'
             : '<span class="tag ' + esc(it.type || '') + '">' + esc(it.tag || '') + '</span>') +
-        '<span class="name">' + esc(it.name || '') + '</span>' +
+        '<span class="name">' + esc(it.name || '') + (it.note ? '<span class="note">' + esc(it.note) + '</span>' : '') + '</span>' +
         (it.ref ? '<span class="ref">' + esc(it.ref) + '</span>' : '') + '</div>';
     }
-    var cards = $$('[data-proof-card]', root), open = false, renders = [];
+    var cards = $$('[data-proof-card]', root), open = false;
     var toggle = $('[data-proof-toggle]', root), label = $('[data-proof-label]', root), toggleWrap = $('[data-proof-more-wrap]', root);
     cards.forEach(function (card) {
       var items = data[card.getAttribute('data-proof-card')] || [];
-      var list = $('[data-proof-list]', card), more = $('[data-proof-more]', card), inner = $('.proof-more-inner', card);
       var num = $('[data-proof-num]', card), sub = $('[data-proof-sub]', card);
       if (num) num.textContent = items.length;
       if (sub) {
@@ -575,31 +573,31 @@
         items.forEach(function (i) { counts[i.type] = (counts[i.type] || 0) + 1; });
         sub.textContent = T.ipSub(counts);
       }
-      var rows = items.map(function (it, k) { return row(it, k > 0 && items[k - 1].tag === it.tag); });
-      list.innerHTML = rows.slice(0, VISIBLE).join('');
-      var rest = items.slice(VISIBLE);
-      inner.innerHTML = rows.slice(VISIBLE).join('');
-      if (!rest.length) card.classList.add('nomore');
-      renders.push(function () {
-        card.classList.toggle('open', open);
-        more.style.maxHeight = open ? inner.scrollHeight + 'px' : '0px';
-      });
+      $('[data-proof-list]', card).innerHTML = items.map(function (it, k) { return row(it, k > 0 && items[k - 1].tag === it.tag); }).join('');
     });
-    var anyMore = cards.some(function (c) { return !c.classList.contains('nomore'); });
+    // Collapsed cards are cut at a fixed height (--proof-h in site.css), not at an item count, so both end on the same line
     function renderAll() {
-      renders.forEach(function (r) { r(); });
+      var anyMore = false;
+      cards.forEach(function (card) {
+        var list = $('[data-proof-list]', card);
+        var more = list.scrollHeight > parseFloat(getComputedStyle(list).getPropertyValue('--proof-h'));
+        if (more) anyMore = true;
+        card.classList.toggle('nomore', !more);
+        card.classList.toggle('open', open);
+        list.style.maxHeight = open ? list.scrollHeight + 'px' : '';
+      });
+      cards.forEach(function (card) { card.classList.toggle('clickable', anyMore); });
+      if (toggleWrap) toggleWrap.hidden = !anyMore;
       if (label) label.textContent = open ? T.less : T.more;
       if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    if (!anyMore) {
-      cards.forEach(function (c) { c.classList.add('static'); });
-      if (toggleWrap) toggleWrap.hidden = true;
-    } else {
-      renderAll();
-      var flip = function () { open = !open; renderAll(); };
-      if (toggle) toggle.addEventListener('click', flip);
-      cards.forEach(function (card) { card.classList.add('clickable'); card.addEventListener('click', flip); });
-    }
+    function flip() { open = !open; renderAll(); }
+    renderAll();
+    window.addEventListener('resize', renderAll);
+    if (toggle) toggle.addEventListener('click', flip);
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () { if (card.classList.contains('clickable')) flip(); });
+    });
 
     var allies = data.allies || [];
     var wrap = $('[data-ally-scroll]', root), track = $('[data-ally-track]', root), section = $('[data-allies]', root);
