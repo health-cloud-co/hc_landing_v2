@@ -93,18 +93,6 @@
         });
       });
     }
-    $$('[data-drop]').forEach(function (drop) {
-      var btn = $('button', drop);
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = drop.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      drop.addEventListener('mouseleave', function () { if (window.innerWidth > 860) drop.classList.remove('open'); });
-    });
-    document.addEventListener('click', function (e) {
-      $$('[data-drop].open').forEach(function (d) { if (!d.contains(e.target)) d.classList.remove('open'); });
-    });
   }
 
   /* ---------- Home hero: a field of nailfold-capillary loops behind the copy. Blood cells flow through
