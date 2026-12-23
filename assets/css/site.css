@@ -286,7 +286,7 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
   .proof-item:not(.tl) .ref { grid-column: 2; }
 }
 /* --proof-h: collapsed list height shared by both cards (site.js reads it too) */
-.proof-list { --proof-h: 600px; overflow: hidden; max-height: var(--proof-h); transition: max-height .45s cubic-bezier(.2, .7, .2, 1); }
+.proof-list { --proof-h: 500px; overflow: hidden; max-height: var(--proof-h); transition: max-height .45s cubic-bezier(.2, .7, .2, 1); }
 .proof-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(180deg, transparent, var(--navy-2) 85%); pointer-events: none; }
 .proof-card.open .proof-fade, .proof-card.nomore .proof-fade { display: none; }
 .proof-more-wrap { display: flex; justify-content: center; padding-top: 20px; }
@@ -714,7 +714,7 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
   .hero-grid.solution .slider-view { height: 300px; }
   .proof { padding: 72px 0; }
   .proof-grid { grid-template-columns: minmax(0, 1fr); }
-  .proof-list { --proof-h: 480px; }
+  .proof-list { --proof-h: 400px; }
   .proof-head .num { font-size: 56px; }
   .news-row { grid-template-columns: 90px minmax(0, 1fr) 24px; gap: 12px; }
   .news-row .date { grid-column: 1; grid-row: 1; }
