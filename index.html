@@ -27,6 +27,7 @@
 
   <!-- HERO (header merged) -->
   <section class="hero" id="top">
+    <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
     <header class="site-header">
       <div class="container">
         <a href="index.html" class="brand" aria-label="Health Cloud 홈">
@@ -54,25 +55,16 @@
 
     <div class="container hero-grid">
       <div class="hero-copy">
-        <svg class="chips-mark" width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><rect width="12" height="12" fill="#1489CB"/><rect x="18" width="12" height="12" fill="#E8391D"/><rect x="36" width="28" height="12" fill="#FFD400"/></svg>
+        <div class="hero-kicker"><svg class="chips-mark" width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><rect width="12" height="12" fill="#1489CB"/><rect x="18" width="12" height="12" fill="#E8391D"/><rect x="36" width="28" height="12" fill="#FFD400"/></svg><span>AI HEALTHCARE · PRECISION MEASUREMENT</span></div>
         <h1 class="h-display"><span class="line"><span>눈으로 볼 수 없는</span></span><span class="line"><span>변화를 측정합니다</span></span></h1>
-        <p class="lead light">피부 · 두피 · 손톱주름 모세혈관을 정밀 광학 기기로 촬영하고, <br>R&amp;D로 쌓아온 데이터와 AI 기술로 맞춤 웰니스를 설계합니다.</p>
-      </div>
-      <div class="hero-scan" data-hero-scan>
-        <div class="scan-grid" data-scan-grid role="img" aria-label="측정 격자가 스캔된 뒤 헬스클라우드 마크로 정리되는 애니메이션"></div>
-        <div class="scan-status">
-          <div class="scan-stat"><i data-scan-dot></i><span data-scan-text>Scanning 00%</span></div>
-          <button type="button" class="scan-replay" data-scan-replay><span aria-hidden="true">↻</span> 다시 보기</button>
-        </div>
-        <div class="scan-legend" data-scan-legend aria-label="격자 색상 범례">
-          <span><i style="background:#1489CB"></i>피부 · 두피</span>
-          <span><i style="background:#EF3E25"></i>손톱주름 모세혈관</span>
-          <span><i style="background:#FFCC04"></i>광학 하드웨어</span>
-          <span><i style="background:#B0BCC1"></i>정부 과제 R&amp;D</span>
-          <span><i style="background:#FFFFFF"></i>임상 · 학술 협력</span>
+        <p class="lead light">정밀 광학 하드웨어와 AI 영상 분석으로<br>피부 · 두피와 손톱주름 모세혈관의 미세한 변화를 정량화합니다.</p>
+        <div class="hero-actions">
+          <a class="btn white sm" href="#solution">솔루션 살펴보기 <span>→</span></a>
+          <button type="button" class="btn line-light sm" data-open-inquiry>도입 · 협업 문의</button>
         </div>
       </div>
     </div>
+    <a class="hero-scroll" href="#solution" aria-label="솔루션으로 이동"><span>SCROLL</span><i></i></a>
   </section>
 
   <!-- DUAL SOLUTION -->
@@ -81,35 +73,44 @@
       <div class="section-head">
         <div>
           <div class="eyebrow"><i class="chip blue"></i>SOLUTIONS</div>
-          <h2 class="h-section">어떤 솔루션이 필요하세요?</h2>
+          <h2 class="h-section">현장에서 바로 쓰는 측정 솔루션</h2>
         </div>
+        <p class="lead">뷰티 매장에는 피부 · 두피 분석을, 웰니스 관리에는 손톱주름&nbsp;모세혈관 분석을 제공합니다.</p>
       </div>
-      <!-- 띠 사진은 각 솔루션 페이지 히어로 슬라이더의 첫 장과 같은 파일을 사용. 히어로 첫 장을 바꾸면 여기도 함께 교체.
-           띠 안의 선 아이콘은 Lucide(https://lucide.dev, ISC 라이선스) scan-face · contrast · user-round-search · fingerprint · clipboard-list · message-square-text -->
-    </div>
-    <div class="sol-bands">
-      <a class="sol-band white" href="solution-beauty.html" aria-labelledby="sol-beauty">
-        <div class="sol-media">
-          <img src="assets/img/beauty-dermareader-dock.jpg" alt="충전 거치대에 놓인 DERMA READER 디바이스와 앱 시작 화면을 띄운 스마트폰">
-        </div>
-        <div class="sol-copy">
-          <h3 id="sol-beauty">피부 · 두피</h3>
-          <p>하나의 디바이스로 촬영하고 온디바이스 AI로 분석합니다. 뷰티 브랜드와 유통 파트너를 위한 통합 솔루션.</p>
-          <div class="sol-icons"><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <path d="M9 9h.01" /> <path d="M15 9h.01" /></svg><b>피부</b><span>피지 · 주름 · 민감성 등 7개 항목</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><b>피부톤</b><span>4가지 유형 판정</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="5" /> <path d="M2 21a8 8 0 0 1 10.434-7.62" /> <circle cx="18" cy="18" r="3" /> <path d="m22 22-1.9-1.9" /></svg><b>두피 · 모발</b><span>모발 굵기 · 탈모 유형 등 4개 항목</span></div></div>
-          <span class="sol-link">솔루션 및 제품 보기<span class="arrow-box plain">→</span></span>
-        </div>
-      </a>
-      <a class="sol-band flip" href="solution-wellness.html" aria-labelledby="sol-wellness">
-        <div class="sol-media">
-          <img style="object-position: 82% 50%" src="assets/img/wellness-capillyzer-app.jpg" alt="Capillyzer 앱 화면을 띄운 태블릿과 CARNA 모세혈관 측정 디바이스">
-        </div>
-        <div class="sol-copy">
-          <h3 id="sol-wellness">손톱주름 모세혈관</h3>
-          <p>손톱주름 모세혈관 이미지로 혈관 상태를 점수와 지표로 보여줍니다. 건강기능식품 브랜드와 약국 · 돌봄 현장을 위한 상담 도구.</p>
-          <div class="sol-icons"><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /> <path d="M14 13.12c0 2.38 0 6.38-1 8.88" /> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /> <path d="M2 12a10 10 0 0 1 18-6" /> <path d="M2 16h.01" /> <path d="M21.8 16c.2-2 .131-5.354 0-6" /> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /> <path d="M8.65 22c.21-.66.45-1.32.57-2" /> <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg><b>모세혈관</b><span>손톱주름 촬영, 5가지 지표 점수</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><b>생활습관 문진</b><span>식습관 · 수면 · 심리 등 6개 영역</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> <path d="M13 8H7" /> <path d="M17 12H7" /></svg><b>유형 · 코칭</b><span>웰니스 유형별 맞춤 코칭</span></div></div>
-          <span class="sol-link">솔루션 및 제품 보기<span class="arrow-box plain">→</span></span>
-        </div>
-      </a>
+      <!-- 카드 사진은 각 솔루션 페이지 히어로 슬라이더의 첫 장과 같은 파일을 사용. 히어로 첫 장을 바꾸면 여기도 함께 교체.
+           스펙 행의 문구는 각 솔루션 페이지 본문 기준 -->
+      <div class="sol-cards">
+        <a class="sol-card" href="solution-beauty.html" aria-labelledby="sol-beauty">
+          <div class="sol-media"><img src="assets/img/beauty-dermareader-dock.jpg" alt="충전 거치대에 놓인 DERMA READER 디바이스와 앱 시작 화면을 띄운 스마트폰"></div>
+          <div class="sol-body">
+            <div class="sol-eyebrow"><i class="chip blue"></i><span class="idx">01</span>BEAUTY<span class="prod">DERMA READER</span></div>
+            <h3 id="sol-beauty">피부 · 두피</h3>
+            <p>휴대형 디바이스 한 대로 피부 · 피부톤 · 두피를 촬영하고, 온디바이스 AI로 바로 분석합니다.</p>
+            <dl class="sol-spec">
+              <div><dt>측정 항목</dt><dd>피부&nbsp;7항목 / 피부톤&nbsp;4유형 / 두피&nbsp;4항목</dd></div>
+              <div><dt>분석 방식</dt><dd>온디바이스 AI · 항목별 1~5단계</dd></div>
+              <div><dt>결과 활용</dt><dd>매장 상담 · 고객 관리</dd></div>
+              <div><dt>도입 대상</dt><dd>뷰티 브랜드 · 유통 파트너</dd></div>
+            </dl>
+            <span class="sol-link">솔루션 및 제품 보기<span class="arrow-box plain">→</span></span>
+          </div>
+        </a>
+        <a class="sol-card" href="solution-wellness.html" aria-labelledby="sol-wellness">
+          <div class="sol-media"><img style="object-position: 82% 50%" src="assets/img/wellness-capillyzer-app.jpg" alt="Capillyzer 앱 화면을 띄운 태블릿과 CARNA 모세혈관 측정 디바이스"></div>
+          <div class="sol-body">
+            <div class="sol-eyebrow"><i class="chip red"></i><span class="idx">02</span>WELLNESS<span class="prod">Capillyzer</span></div>
+            <h3 id="sol-wellness">손톱주름 모세혈관</h3>
+            <p>손톱주름 모세혈관을 촬영해 혈관 상태를 지표와 점수로 보여주는 웰니스 상담 도구입니다.</p>
+            <dl class="sol-spec">
+              <div><dt>측정 항목</dt><dd>모세혈관 5대&nbsp;지표 / 생활습관 문진 6영역</dd></div>
+              <div><dt>분석 방식</dt><dd>온디바이스 AI · 지표별 점수화</dd></div>
+              <div><dt>결과 활용</dt><dd>제품 상담 · 정기 측정 관리</dd></div>
+              <div><dt>도입 대상</dt><dd>건강기능식품 브랜드 · 약국 · 돌봄 현장</dd></div>
+            </dl>
+            <span class="sol-link">솔루션 및 제품 보기<span class="arrow-box plain">→</span></span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 

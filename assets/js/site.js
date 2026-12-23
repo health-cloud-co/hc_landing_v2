@@ -107,73 +107,97 @@
     });
   }
 
-  /* ---------- Home hero: chip grid that scans, quantifies, then resolves into the HC mark ---------- */
+  /* ---------- Home hero: a field of nailfold-capillary loops behind the copy. Blood cells flow through
+     every loop; a light band sweeps across, lights the loops it passes and brackets a few as "measured". ---------- */
   (function () {
-    var root = $('[data-hero-scan]'); if (!root) return;
-    var grid = $('[data-scan-grid]', root), text = $('[data-scan-text]', root), dot = $('[data-scan-dot]', root),
-        legend = $$('[data-scan-legend] span', root), replayBtn = $('[data-scan-replay]', root);
-    var COLS = 15, ROWS = 10, N = COLS * ROWS, SCAN = 1900, RESOLVE = 1300, TOTAL = SCAN + RESOLVE;
-    var ACC = ['#2E7CC4', '#E8391D', '#FFD400'];
+    var cv = $('[data-hero-canvas]'); if (!cv || !cv.getContext) return;
+    var hero = cv.parentNode, ctx = cv.getContext('2d');
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Target pattern: the HC mark. H = five blocks (blue, red, yellow bar, gray, white); C = ring open to the right.
-    var P = {}, r, c;
-    for (r = 0; r < 3; r++) { P[r * COLS] = '#1489CB'; P[r * COLS + 1] = '#1489CB'; P[r * COLS + 4] = '#EF3E25'; P[r * COLS + 5] = '#EF3E25'; }
-    for (r = 4; r < 6; r++) for (c = 0; c < 6; c++) P[r * COLS + c] = '#FFCC04';
-    for (r = 7; r < 10; r++) { P[r * COLS] = '#B0BCC1'; P[r * COLS + 1] = '#B0BCC1'; P[r * COLS + 4] = '#FFFFFF'; P[r * COLS + 5] = '#FFFFFF'; }
-    for (r = 0; r < ROWS; r++) for (c = 7; c < COLS; c++) {
-      var dx = c - 11.5, dy = r - 4.5, d = Math.sqrt(dx * dx + dy * dy);
-      if (d > 5.1 || d < 2.6) continue;
-      var ang = Math.atan2(dy, dx) * 180 / Math.PI;
-      if (Math.abs(ang) < 40) continue;
-      P[r * COLS + c] = Math.abs(ang) > 95 ? '#B0BCC1' : '#FFFFFF';
-    }
-    var cells = [], frag = document.createDocumentFragment(), H = [];
-    for (var i = 0; i < N; i++) {
-      var el = document.createElement('i'); frag.appendChild(el); cells.push(el);
-      var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; H.push(x - Math.floor(x));
-    }
-    grid.appendChild(frag);
-    function paint(t) {
-      var scanX = Math.min(1, t / SCAN) * (COLS + 2) - 1, resolve = Math.max(0, Math.min(1, (t - SCAN) / RESOLVE));
-      for (var i = 0; i < N; i++) {
-        var c = i % COLS, h = H[i], bg, glow = '', op = '';
-        if (t < SCAN) {
-          var dist = scanX - c;
-          if (dist > -0.2 && dist < 1.2) bg = 'rgba(255,255,255,' + (0.55 - dist * 0.3).toFixed(2) + ')';
-          else if (dist >= 1.2 && h > 0.86 && dist < 4) { bg = ACC[Math.floor(h * 97) % 3]; glow = '0 0 14px ' + bg + '66'; }
-          else if (dist >= 1.2) bg = 'rgba(255,255,255,' + (h > 0.86 ? 0.09 : 0.05) + ')';
-          else bg = 'rgba(255,255,255,.035)';
-        } else {
-          var target = P[i], k = Math.max(0, Math.min(1, (resolve - (h * 0.6 + (c / COLS) * 0.3)) / 0.3));
-          if (target) { bg = k <= 0 ? 'rgba(255,255,255,.08)' : target; if (k > 0 && k < 1) op = (0.3 + 0.7 * k).toFixed(2); }
-          else bg = 'rgba(255,255,255,' + (0.09 - 0.04 * Math.min(1, resolve * 1.5)).toFixed(3) + ')';
-        }
-        var s = cells[i].style; s.background = bg; s.boxShadow = glow; s.opacity = op;
+    var base = document.createElement('canvas'), bctx = base.getContext('2d');
+    var W = 0, H = 0, DPR = 1, loops = [], seed = 1, CYCLE = 9000, BAND = 180;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    // One hairpin loop: arterial limb up, rounded apex, wider venous limb down; gently wavy and tilted.
+    function makeLoop(x, y, w, h, tilt) {
+      var pts = [], N = 40, ph = rnd() * 6.28, amp = 1 + rnd() * 2.2, cos = Math.cos(tilt), sin = Math.sin(tilt);
+      for (var i = 0; i <= N; i++) {
+        var s = i / N, px, py;
+        if (s < 0.44) { py = -h * (s / 0.44); px = -w * 0.42; }
+        else if (s > 0.56) { py = -h * (1 - (s - 0.56) / 0.44); px = w * 0.58; }
+        else { var a = Math.PI * (1 - (s - 0.44) / 0.12); px = w * 0.08 + w * 0.5 * Math.cos(a); py = -h - w * 0.5 * Math.sin(a); }
+        px += Math.sin(py * 0.06 + ph) * amp;
+        pts.push([x + px * cos - py * sin, y + px * sin + py * cos]);
       }
-      var phase = t < SCAN ? 0 : (t < SCAN + RESOLVE ? 1 : 2), pct = Math.round(Math.min(1, t / SCAN) * 100);
-      text.textContent = phase === 0 ? 'Scanning ' + (pct < 10 ? '0' + pct : pct) + '%' : (phase === 1 ? 'Quantifying' : 'Resolved · ' + N + ' cells');
-      dot.style.background = phase === 2 ? '#2E7CC4' : (phase === 1 ? '#E8391D' : '#FFD400');
-      // Legend: each colour group lights up as its cells settle (blue → red → yellow → gray → white) and stays lit once resolved
-      legend.forEach(function (el, k) {
-        var a = k * 0.17, on = phase === 1 ? (resolve >= a && resolve < a + 0.38) : phase === 2;
-        el.classList.toggle('on', on);
-      });
+      return { x: x, pts: pts, lw: 1.2 + w * 0.07, ph: rnd(), sp: 0.00005 + rnd() * 0.00006, mark: rnd() < 0.12,
+               x0: x - w - h * Math.abs(sin) - 4, x1: x + w + h * Math.abs(sin) + 4, y0: y - h - w * 0.6 - 4, y1: y + 6 };
     }
-    // Plays once (when the hero first comes into view), then rests on the resolved mark; the replay control runs it again.
-    var raf = 0, t0 = 0, last = -1, played = false;
-    function tick(now) {
-      var t = now - t0;
-      if (t >= TOTAL) { paint(1e9); raf = 0; return; }
-      if (now - last > 45) { last = now; paint(t); }
-      raf = requestAnimationFrame(tick);
+    function path(c, l) { c.beginPath(); c.moveTo(l.pts[0][0], l.pts[0][1]); for (var i = 1; i < l.pts.length; i++) c.lineTo(l.pts[i][0], l.pts[i][1]); }
+    function build() {
+      DPR = Math.min(2, window.devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = base.width = Math.round(W * DPR); cv.height = base.height = Math.round(H * DPR);
+      var small = W < 700, rowGap = small ? 104 : 128, colGap = small ? 24 : 30;
+      seed = 7; loops = [];
+      for (var y = rowGap * 0.8; y < H + rowGap * 0.6; y += rowGap) {
+        for (var x = -colGap + rnd() * colGap; x < W + colGap; x += colGap * (0.7 + rnd() * 0.6)) {
+          loops.push(makeLoop(x, y + (rnd() - 0.5) * 18, 10 + rnd() * 9, rowGap * (small ? 0.36 : 0.4) * (0.6 + rnd() * 0.55), (rnd() - 0.5) * 0.4));
+        }
+      }
+      bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.clearRect(0, 0, W, H);
+      bctx.lineCap = bctx.lineJoin = 'round'; bctx.strokeStyle = 'rgba(236,118,104,.13)';
+      loops.forEach(function (l) { bctx.lineWidth = l.lw; path(bctx, l); bctx.stroke(); });
     }
-    function start() { played = true; cancelAnimationFrame(raf); if (reduced) { paint(1e9); raf = 0; return; } t0 = performance.now(); last = -1; raf = requestAnimationFrame(tick); }
-    paint(reduced ? 1e9 : 0);
-    replayBtn.addEventListener('click', start);
-    if ('IntersectionObserver' in window && !reduced) {
-      var io = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting && !played) { start(); io.disconnect(); } }); }, { threshold: 0.2 });
-      io.observe(root);
-    } else start();
+    function at(l, t) { var f = t * (l.pts.length - 1), i = Math.floor(f), k = f - i, a = l.pts[i], b = l.pts[Math.min(i + 1, l.pts.length - 1)]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+    function draw(now) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(base, 0, 0);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
+      var sx = -BAND + ((now % CYCLE) / CYCLE) * (W + BAND * 3);
+      // Light band trailing the scan line
+      var g = ctx.createLinearGradient(sx - BAND, 0, sx, 0);
+      g.addColorStop(0, 'rgba(20,137,203,0)'); g.addColorStop(1, 'rgba(20,137,203,.09)');
+      ctx.fillStyle = g; ctx.fillRect(sx - BAND, 0, BAND, H);
+      ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(sx - 0.5, 0, 1, H);
+      for (var i = 0; i < loops.length; i++) {
+        var l = loops[i], d = sx - l.x, lit = d > 0 && d < BAND ? 1 - d / BAND : 0;
+        if (lit > 0) { ctx.strokeStyle = 'rgba(64,170,230,' + (0.55 * lit).toFixed(3) + ')'; ctx.lineWidth = l.lw + 0.4; path(ctx, l); ctx.stroke(); }
+        // Measured loops: yellow corner brackets that fade as the band moves on
+        if (l.mark && d > 0 && d < 520) {
+          var a = d < 40 ? d / 40 : 1 - (d - 40) / 480, m = 6;
+          ctx.strokeStyle = 'rgba(255,204,4,' + (0.75 * a).toFixed(3) + ')'; ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(l.x0, l.y0 + m); ctx.lineTo(l.x0, l.y0); ctx.lineTo(l.x0 + m, l.y0);
+          ctx.moveTo(l.x1 - m, l.y0); ctx.lineTo(l.x1, l.y0); ctx.lineTo(l.x1, l.y0 + m);
+          ctx.moveTo(l.x0, l.y1 - m); ctx.lineTo(l.x0, l.y1); ctx.lineTo(l.x0 + m, l.y1);
+          ctx.moveTo(l.x1 - m, l.y1); ctx.lineTo(l.x1, l.y1); ctx.lineTo(l.x1, l.y1 - m);
+          ctx.stroke();
+        }
+        // Blood cells: two per loop, up the arterial limb and down the venous one
+        ctx.fillStyle = 'rgba(255,96,72,' + (0.5 + 0.45 * lit).toFixed(3) + ')';
+        for (var k = 0; k < 2; k++) {
+          var p = at(l, (l.ph + k * 0.5 + now * l.sp) % 1);
+          ctx.fillRect(p[0] - 1.2, p[1] - 1.2, 2.4, 2.4);
+        }
+      }
+    }
+    var raf = 0, visible = true;
+    function loop(now) { draw(now); raf = requestAnimationFrame(loop); }
+    function play() { if (!raf && !reduced && visible && !document.hidden) raf = requestAnimationFrame(loop); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; }
+    build(); draw(reduced ? CYCLE * 0.45 : 0);
+    var lastW = W, rt = 0;
+    function onResize() {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        // Mobile address bars change the height while scrolling: rebuild only on a real size change
+        if (hero.clientWidth === lastW && Math.abs(hero.clientHeight - H) < 120) return;
+        lastW = hero.clientWidth; build(); draw(reduced ? CYCLE * 0.45 : performance.now());
+      }, 150);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(hero);
+    else window.addEventListener('resize', onResize);
+    if (reduced) return;
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? play() : stop(); }).observe(hero);
+    } else play();
   })();
 
   /* ---------- Footer: back to top ---------- */
@@ -737,7 +761,7 @@
   }
 
   // The contact CTA at the foot of every page stays visible: it must never read as missing before a scroll
-  var REVEAL_SEL = '.section-head, .sol-band, .product, .proof-card, .allies-head, .news-list, .mode-card, .item-grid, .step, .index-card, .ops-group, .careers-empty';
+  var REVEAL_SEL = '.section-head, .sol-card, .product, .proof-card, .allies-head, .news-list, .mode-card, .item-grid, .step, .index-card, .ops-group, .careers-empty';
 
   function initReveal() {
     if (!('IntersectionObserver' in window)) return;

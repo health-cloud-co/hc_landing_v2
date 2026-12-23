@@ -26,6 +26,7 @@
 
   <!-- HERO (header merged) -->
   <section class="hero" id="top">
+    <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
     <header class="site-header">
       <div class="container">
         <a href="index.html" class="brand" aria-label="Health Cloud home">
@@ -53,25 +54,16 @@
 
     <div class="container hero-grid">
       <div class="hero-copy">
-        <svg class="chips-mark" width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><rect width="12" height="12" fill="#1489CB"></rect><rect x="18" width="12" height="12" fill="#E8391D"></rect><rect x="36" width="28" height="12" fill="#FFD400"></rect></svg>
+        <div class="hero-kicker"><svg class="chips-mark" width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><rect width="12" height="12" fill="#1489CB"></rect><rect x="18" width="12" height="12" fill="#E8391D"></rect><rect x="36" width="28" height="12" fill="#FFD400"></rect></svg><span>AI HEALTHCARE · PRECISION MEASUREMENT</span></div>
         <h1 class="h-display"><span class="line"><span>We measure changes</span></span><span class="line"><span>the eye can't see</span></span></h1>
-        <p class="lead light">We capture skin, scalp and nailfold capillaries with precision optical devices, and design personalized wellness with data and AI built through R&amp;D.</p>
-      </div>
-      <div class="hero-scan" data-hero-scan>
-        <div class="scan-grid" data-scan-grid role="img" aria-label="Measurement grid being scanned and resolving into the Health Cloud mark"></div>
-        <div class="scan-status">
-          <div class="scan-stat"><i data-scan-dot></i><span data-scan-text>Scanning 00%</span></div>
-          <button type="button" class="scan-replay" data-scan-replay><span aria-hidden="true">↻</span> Replay</button>
-        </div>
-        <div class="scan-legend" data-scan-legend aria-label="Grid color legend">
-          <span><i style="background:#1489CB"></i>Skin · Scalp</span>
-          <span><i style="background:#EF3E25"></i>Nailfold capillaries</span>
-          <span><i style="background:#FFCC04"></i>Optical hardware</span>
-          <span><i style="background:#B0BCC1"></i>Government R&amp;D projects</span>
-          <span><i style="background:#FFFFFF"></i>Clinical · Academic collaboration</span>
+        <p class="lead light">Precision optical hardware and AI image analysis<br>quantify subtle changes in skin, scalp and nailfold capillaries.</p>
+        <div class="hero-actions">
+          <a class="btn white sm" href="#solution">Explore solutions <span>→</span></a>
+          <button type="button" class="btn line-light sm" data-open-inquiry>Partnership inquiry</button>
         </div>
       </div>
     </div>
+    <a class="hero-scroll" href="#solution" aria-label="Go to solutions"><span>SCROLL</span><i></i></a>
   </section>
 
   <!-- DUAL SOLUTION -->
@@ -80,35 +72,43 @@
       <div class="section-head">
         <div>
           <div class="eyebrow"><i class="chip blue"></i>SOLUTIONS</div>
-          <h2 class="h-section">Which solution do you need?</h2>
+          <h2 class="h-section">Measurement solutions ready for the field</h2>
         </div>
+        <p class="lead">Skin and scalp analysis for beauty stores, nailfold capillary analysis for wellness care.</p>
       </div>
-      <!-- 카드 이미지는 각 솔루션 페이지 히어로 슬라이더의 첫 장과 같은 파일을 사용. 히어로 첫 장을 바꾸면 여기도 함께 교체 -->
-    </div>
-    <!-- Line icons inside the bands are Lucide (https://lucide.dev, ISC license) -->
-    <div class="sol-bands">
-      <a class="sol-band white" href="solution-beauty.html" aria-labelledby="sol-beauty">
-        <div class="sol-media">
-          <img src="../assets/img/beauty-dermareader-dock.jpg" alt="DERMA READER device on its charging dock next to a smartphone showing the app start screen">
-        </div>
-        <div class="sol-copy">
-          <h3 id="sol-beauty">Skin · Scalp</h3>
-          <p>Capture with one device and analyze with on-device AI. An all-in-one solution for beauty brands and retail partners.</p>
-          <div class="sol-icons"><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <path d="M9 9h.01" /> <path d="M15 9h.01" /></svg><b>Skin</b><span>7 items incl. sebum, wrinkles and sensitivity</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><b>Skin tone</b><span>4 tone types</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="5" /> <path d="M2 21a8 8 0 0 1 10.434-7.62" /> <circle cx="18" cy="18" r="3" /> <path d="m22 22-1.9-1.9" /></svg><b>Scalp · Hair</b><span>4 items incl. hair thickness and hair-loss type</span></div></div>
-          <span class="sol-link">View solution and products<span class="arrow-box plain">→</span></span>
-        </div>
-      </a>
-      <a class="sol-band flip" href="solution-wellness.html" aria-labelledby="sol-wellness">
-        <div class="sol-media">
-          <img style="object-position: 82% 50%" src="../assets/img/wellness-capillyzer-app.jpg" alt="Tablet running the Capillyzer app next to the CARNA capillary measurement device">
-        </div>
-        <div class="sol-copy">
-          <h3 id="sol-wellness">Nailfold Capillaries</h3>
-          <p>Turns nailfold capillary images into vascular scores and indices. A consultation tool for supplement brands, pharmacies and care settings.</p>
-          <div class="sol-icons"><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /> <path d="M14 13.12c0 2.38 0 6.38-1 8.88" /> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /> <path d="M2 12a10 10 0 0 1 18-6" /> <path d="M2 16h.01" /> <path d="M21.8 16c.2-2 .131-5.354 0-6" /> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /> <path d="M8.65 22c.21-.66.45-1.32.57-2" /> <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg><b>Capillaries</b><span>Nailfold capture, 5 scored indices</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><b>Lifestyle survey</b><span>6 areas incl. diet, sleep and mental health</span></div><div class="sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> <path d="M13 8H7" /> <path d="M17 12H7" /></svg><b>Type · Coaching</b><span>Coaching by wellness type</span></div></div>
-          <span class="sol-link">View solution and products<span class="arrow-box plain">→</span></span>
-        </div>
-      </a>
+      <!-- Card photos are the first slide of each solution page hero; change both together. Spec rows follow each solution page. -->
+      <div class="sol-cards">
+        <a class="sol-card" href="solution-beauty.html" aria-labelledby="sol-beauty">
+          <div class="sol-media"><img src="../assets/img/beauty-dermareader-dock.jpg" alt="DERMA READER device on its charging dock next to a smartphone showing the app start screen"></div>
+          <div class="sol-body">
+            <div class="sol-eyebrow"><i class="chip blue"></i><span class="idx">01</span>BEAUTY<span class="prod">DERMA READER</span></div>
+            <h3 id="sol-beauty">Skin · Scalp</h3>
+            <p>One handheld device captures skin, skin tone and scalp, and on-device AI analyzes them on the spot.</p>
+            <dl class="sol-spec">
+              <div><dt>Measures</dt><dd>Skin 7 items / Skin tone 4 types / Scalp 4&nbsp;items</dd></div>
+              <div><dt>Analysis</dt><dd>On-device AI · 1–5 levels per item</dd></div>
+              <div><dt>Used for</dt><dd>In-store consultation · customer care</dd></div>
+              <div><dt>Built for</dt><dd>Beauty brands · retail partners</dd></div>
+            </dl>
+            <span class="sol-link">View solution and products<span class="arrow-box plain">→</span></span>
+          </div>
+        </a>
+        <a class="sol-card" href="solution-wellness.html" aria-labelledby="sol-wellness">
+          <div class="sol-media"><img style="object-position: 82% 50%" src="../assets/img/wellness-capillyzer-app.jpg" alt="Tablet running the Capillyzer app next to the CARNA capillary measurement device"></div>
+          <div class="sol-body">
+            <div class="sol-eyebrow"><i class="chip red"></i><span class="idx">02</span>WELLNESS<span class="prod">Capillyzer</span></div>
+            <h3 id="sol-wellness">Nailfold Capillaries</h3>
+            <p>A wellness consultation tool that captures nailfold capillaries and shows vascular condition as indices and a score.</p>
+            <dl class="sol-spec">
+              <div><dt>Measures</dt><dd>5 capillary indices / Lifestyle survey in 6&nbsp;areas</dd></div>
+              <div><dt>Analysis</dt><dd>On-device AI · scored per index</dd></div>
+              <div><dt>Used for</dt><dd>Product consultation · regular check-ins</dd></div>
+              <div><dt>Built for</dt><dd>Supplement brands · pharmacies · care settings</dd></div>
+            </dl>
+            <span class="sol-link">View solution and products<span class="arrow-box plain">→</span></span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 

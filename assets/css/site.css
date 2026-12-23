@@ -164,6 +164,11 @@ a.lang-btn:hover { color: var(--white); border-color: var(--white); }
 /* ---------- Hero (landing & solution) ---------- */
 .hero { position: relative; background: var(--navy); color: var(--white); }
 .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px; align-items: center; padding-top: 88px; padding-bottom: 112px; }
+.hero-kicker { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--gray); }
+.hero-kicker .chips-mark { margin-bottom: 0 !important; flex: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn.line-light { color: var(--white); background: transparent; border: 1px solid rgba(255, 255, 255, .35); }
+.btn.line-light:hover { border-color: var(--white); background: rgba(255, 255, 255, .06); color: var(--white); }
 .hero-grid.solution { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 64px; padding-top: 36px; padding-bottom: 64px; }
 @media (min-width: 1280px) { .hero-grid.solution { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
 .hero-copy { min-width: 0; }
@@ -216,39 +221,33 @@ a.lang-btn:hover { color: var(--white); border-color: var(--white); }
 .hero.blue-accent .subnav a.active { border-bottom-color: var(--blue); }
 .hero.red-accent .subnav a.active { border-bottom-color: var(--red); }
 
-/* ---------- Home solutions: one full-width band per solution ---------- */
-/* The photo runs to one screen edge and the copy sits on the other half; the second band flips sides.
-   The bands live outside .container so they bleed; the section head stays inside it. */
-.sol-bands { display: flex; flex-direction: column; margin-top: 48px; }
-/* Band height grows with the viewport so the photo keeps a sane aspect (520px at 1280, 680px at 2125). The photo + copy grid
-   stops at 1920px and centres beyond that, so the photo never turns into a strip on ultra-wide screens (worst case 960x680). */
-.sol-band { --band-h: clamp(520px, 32vw, 680px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 1920px; margin: 0 auto; min-height: var(--band-h); color: inherit; text-decoration: none; cursor: pointer; }
-.sol-band:hover { color: inherit; }
-.sol-band:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
-/* The white band's background still runs edge to edge past 1920px: a huge horizontal box-shadow, clipped to the band's height */
-.sol-band.white { background: var(--white); box-shadow: 0 0 0 100vmax var(--white); clip-path: inset(0 -100vmax); }
-.sol-media { position: relative; min-height: var(--band-h); background: #E9EEF2; overflow: hidden; }
+/* ---------- Home solutions: two cards side by side, same spec rows so they compare at a glance ---------- */
+/* Home solutions: the one-sentence lead sits under the heading, left-aligned with the cards */
+#solution .section-head { display: block; margin-bottom: 32px; }
+#solution .section-head .lead { max-width: none; margin-top: 14px; }
+.sol-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sol-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line-soft); color: inherit; text-decoration: none; transition: border-color .25s, box-shadow .25s; }
+.sol-card:hover { color: inherit; border-color: var(--line); box-shadow: 0 24px 48px -32px rgba(14, 21, 36, .35); }
+.sol-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sol-media { position: relative; aspect-ratio: 16 / 9; background: #E9EEF2; overflow: hidden; }
 .sol-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.sol-band:hover .sol-media img { transform: scale(1.03); }
+.sol-card:hover .sol-media img { transform: scale(1.03); }
 .tag.blue { background: var(--blue); }
 .tag.red { background: var(--red); }
-.sol-band.flip .sol-media { order: 2; }
-.sol-copy { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 72px 96px; }
-/* Copy on the left (flipped band): once the screen is wider than the container, start the text on the container's
-   left edge so it lines up with the section title. 100% here is the copy column (half the band), so
-   column - container/2 + gutter is exactly where .container content begins. */
-@media (min-width: 861px) { .sol-band.flip .sol-copy { padding-left: max(96px, calc(100% - var(--container) / 2 + var(--gutter))); } }
-.sol-copy .eyebrow { margin-bottom: 0; }
-.sol-copy h3 { font-size: 40px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
-.sol-copy p { font-size: 17px; line-height: 1.75; color: var(--ink); text-wrap: pretty; max-width: 520px; }
-/* Three line icons (Lucide) with a word and a sub-line, under a hairline */
-.sol-icons { display: flex; gap: 36px; padding-top: 22px; margin-top: 2px; border-top: 1px solid rgba(14, 21, 36, .18); }
-.sol-icon { display: flex; flex-direction: column; gap: 10px; min-width: 96px; }
-.sol-icon svg { width: 28px; height: 28px; color: var(--navy); }
-.sol-icon b { font-size: 14px; font-weight: 700; color: var(--navy); letter-spacing: -.005em; }
-.sol-icon span { font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted-2); }
-.sol-link { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; min-height: 48px; padding: 0 22px; border: 1px solid var(--navy); font-size: 15px; font-weight: 700; color: var(--navy); transition: background .2s, color .2s; }
-.sol-band:hover .sol-link { background: var(--navy); color: var(--white); }
+.sol-body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 36px 40px 40px; }
+.sol-eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--navy); }
+.sol-eyebrow .chip { width: 10px; height: 10px; }
+.sol-eyebrow .idx { color: var(--muted-2); }
+.sol-eyebrow .prod { margin-left: 6px; padding-left: 16px; border-left: 1px solid rgba(14, 21, 36, .2); color: var(--muted-2); letter-spacing: .06em; }
+.sol-body h3 { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.sol-body p { font-size: 16px; line-height: 1.7; color: var(--body); text-wrap: pretty; min-height: 3.4em; }
+/* Spec rows: label column + value, hairlines between; both cards use the same four labels */
+.sol-spec { margin: 4px 0 8px; border-top: 1px solid var(--navy); }
+.sol-spec > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.sol-spec dt { font-size: 13px; font-weight: 600; color: var(--muted-2); }
+.sol-spec dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.sol-link { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; min-height: 48px; padding: 0 22px; margin-top: auto; border: 1px solid var(--navy); font-size: 15px; font-weight: 700; color: var(--navy); transition: background .2s, color .2s; }
+.sol-card:hover .sol-link { background: var(--navy); color: var(--white); }
 .sol-link .arrow-box.plain { color: inherit; }
 
 /* ---------- Proof band ---------- */
@@ -690,19 +689,13 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 }
 @media (max-width: 860px) {
   .products.one { grid-template-columns: minmax(0, 1fr); }
-  .sol-bands { margin-top: 36px; }
-  .sol-band { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .sol-media { min-height: 0; height: 300px; }
-  .sol-band.flip .sol-media { order: 0; }
-  .sol-copy { gap: 16px; padding: 32px var(--gutter) 44px; }
-  .sol-copy h3 { font-size: 30px; }
-  /* Stacked on a phone, the bands run photo / text / photo / text with no visible seam, so a photo reads as belonging to
-     the copy above as much as below. Box each band as a card so the photo and its copy are one unit. */
-  .sol-bands { gap: 24px; padding: 0 var(--gutter); }
-  .sol-band, .sol-band.white { background: var(--white); border: 1px solid rgba(14, 21, 36, .1); border-radius: 8px; overflow: hidden; box-shadow: 0 16px 32px -24px rgba(14, 21, 36, .4); clip-path: none; }
-  .sol-media { height: 260px; }
-  .sol-copy { padding: 28px 24px 32px; }
-  .sol-icons { flex-wrap: wrap; gap: 20px 28px; }
+  .sol-cards { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #solution .section-head { margin-bottom: 28px; }
+  .sol-body { padding: 28px 24px 32px; gap: 14px; }
+  .sol-body h3 { font-size: 28px; }
+  .sol-body p { min-height: 0; }
+  .sol-spec > div { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 11px 0; }
+  .sol-spec dd { font-size: 14px; }
   :root { --gutter: 20px; }
   .nav-toggle { display: inline-flex; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; flex-direction: column; align-items: stretch; gap: 0; background: var(--navy); border-bottom: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 24px 48px -20px rgba(14, 21, 36, .6); padding: 8px var(--gutter) 24px; }
@@ -829,7 +822,7 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 
 /* Hover feedback */
 .btn span, .arrow-box, .news-row .go { transition: translate .25s; }
-.btn:hover span, .sol-band:hover .arrow-box, .news-row:hover .go { translate: 6px 0; }
+.btn:hover span, .sol-card:hover .arrow-box, .news-row:hover .go { translate: 6px 0; }
 /* transform, not translate: the reveal holds translate on these cards */
 
 /* News: a short list still fills tall screens; the white section grows and the footer stays at the bottom */
@@ -843,45 +836,46 @@ body[data-page="news"] [data-news-list]:not([hidden]), body[data-page="news"] [d
   /* flex column + auto margins would shrink the crumbs container to its content and centre it */
   [data-page="beauty"] .hero > .container, [data-page="wellness"] .hero > .container { width: 100%; }
   .hero-grid.solution { padding-top: 24px; padding-bottom: 40px; }
-  [data-page="home"] #solution { padding: 80px 0 0; }
+  [data-page="home"] #solution { padding: 80px 0 104px; }
 }
 
 
 /* Product cards are not links: a quiet resting shadow instead of a hover lift */
 .product { box-shadow: 0 12px 32px -20px rgba(0, 0, 0, .25); }
 
-/* Home hero: chip grid that scans and resolves into the HC mark (replaces the photo slider; solution pages keep .slider) */
-.hero-scan { min-width: 0; }
-.scan-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px; }
-.scan-grid i { display: block; aspect-ratio: 1; border-radius: 2px; background: rgba(255, 255, 255, .05); transition: background .35s ease, box-shadow .35s ease, opacity .35s ease; }
-.scan-status { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 20px; font-family: var(--mono); }
-.scan-stat { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--gray); text-transform: uppercase; white-space: nowrap; }
-.scan-stat i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); transition: background .3s; }
-.scan-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: .02em; color: rgba(195, 204, 211, .5); }
-.scan-legend span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: color .35s; }
-.scan-legend span i { display: inline-block; width: 8px; height: 8px; opacity: .55; transition: opacity .35s; }
-.scan-legend span.on { color: var(--white); }
-.scan-legend span.on i { opacity: 1; }
-.scan-replay { cursor: pointer; min-height: 44px; padding: 0 2px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; color: rgba(195, 204, 211, .55); background: transparent; border: 0; display: inline-flex; align-items: center; gap: 6px; transition: color .25s; }
-.scan-replay span { font-size: 14px; }
-.scan-replay:hover { color: var(--white); }
+/* Home hero: full-screen capillary field (drawn by site.js on .hero-canvas) with the copy centred over it */
+.hero-canvas, .hero-scroll { display: none; }
+[data-page="home"] .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; }
+[data-page="home"] .hero > .hero-grid { flex: 1; width: 100%; align-content: center; }
+[data-page="home"] .hero-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+[data-page="home"] .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 58% 52% at 50% 52%, rgba(18, 20, 23, .9) 0%, rgba(18, 20, 23, .55) 55%, rgba(18, 20, 23, 0) 100%),
+              linear-gradient(to bottom, rgba(18, 20, 23, .7) 0%, rgba(18, 20, 23, 0) 20%, rgba(18, 20, 23, 0) 78%, rgba(18, 20, 23, .9) 100%); }
+[data-page="home"] .hero-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+[data-page="home"] .hero-kicker { justify-content: center; }
+[data-page="home"] .hero-copy .lead { margin-left: auto; margin-right: auto; }
+[data-page="home"] .hero-actions { justify-content: center; }
+[data-page="home"] .hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 10px; position: absolute; left: 50%; bottom: 28px; translate: -50% 0; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .22em; color: rgba(195, 204, 211, .7); transition: color .2s; }
+[data-page="home"] .hero-scroll:hover { color: var(--white); }
+[data-page="home"] .hero-scroll i { display: block; width: 1px; height: 40px; background: linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, 0)); transform-origin: top; animation: scroll-cue 2.2s ease-in-out infinite; }
+@keyframes scroll-cue { 0% { scale: 1 0; opacity: 1; } 60% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-page="home"] .hero-scroll i { animation: none; } }
+@media (min-width: 861px) { [data-page="home"] .site-header { background: transparent; } }
 @media (max-width: 640px) {
   .product figure { height: 280px; }
-  .scan-grid { gap: 5px; }
-  .scan-status { flex-wrap: wrap; gap: 14px; }
-  .scan-legend { gap: 6px 14px; font-size: 12px; }
+  [data-page="home"] .hero-scroll { bottom: 18px; }
+  /* Narrow screens: the copy covers most of the width, so shade a taller, wider centre behind it */
+  [data-page="home"] .hero::before { background: radial-gradient(ellipse 95% 48% at 50% 50%, rgba(18, 20, 23, .94) 0%, rgba(18, 20, 23, .7) 60%, rgba(18, 20, 23, .2) 100%), linear-gradient(to bottom, rgba(18, 20, 23, .7) 0%, rgba(18, 20, 23, 0) 18%, rgba(18, 20, 23, 0) 80%, rgba(18, 20, 23, .9) 100%); }
 }
-/* Home hero copy: larger lead so the text column balances the chip grid */
+/* Home hero copy */
 [data-page="home"] .hero-copy h1 { font-size: clamp(42px, 5.5vw, 66px); }
-[data-page="home"] .hero-copy .lead { font-size: 24px; line-height: 1.7; max-width: 600px; color: rgba(255, 255, 255, .92); }
+[data-page="home"] .hero-copy .lead { font-size: 24px; line-height: 1.7; max-width: 760px; color: rgba(255, 255, 255, .92); }
 @media (max-width: 640px) { [data-page="home"] .hero-copy .lead { font-size: 18px; } }
-/* 넓은 화면: 카피 칸을 넓히고 격자 칸을 줄임. 한국어 타이틀은 두 줄, 더 크게 */
+/* 넓은 화면: 타이틀을 두 줄로 크게 */
 @media (min-width: 1100px) {
-  [data-page="home"] .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   [data-page="home"]:lang(ko) .hero-copy h1 { font-size: clamp(48px, 5.4vw, 76px); white-space: nowrap; }
-  [data-page="home"]:lang(ko) .hero-copy .lead { max-width: none; font-size: clamp(20px, 1.85vw, 24px); }
+  [data-page="home"]:lang(ko) .hero-copy .lead { font-size: clamp(20px, 1.85vw, 24px); }
   [data-page="home"]:lang(en) .hero-copy h1 { font-size: clamp(44px, 4.6vw, 62px); white-space: nowrap; }
-  [data-page="home"]:lang(en) .hero-copy .lead { max-width: none; }
 }
 /* 영문 타이틀 첫 줄이 길어 모바일에서 한 줄에 들어가도록 축소 */
 @media (max-width: 640px) { [data-page="home"]:lang(en) .hero-copy h1 { font-size: clamp(28px, 8.6vw, 40px); } }
