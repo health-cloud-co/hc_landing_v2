@@ -318,24 +318,18 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 .news-row .go { font-size: 18px; color: var(--navy); text-align: right; }
 
 /* ---------- Careers ---------- */
-.careers { display: flex; flex-wrap: wrap; gap: 48px; }
-.careers-intro { flex: 1 1 280px; }
-.careers-intro h2 { margin-bottom: 14px; line-height: 1.2; }
-.careers-intro .lead { margin-bottom: 28px; }
-.jobs { flex: 2 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2px; background: var(--line-soft); }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2px; background: var(--line-soft); }
 .job { text-decoration: none; display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--white); transition: background .2s; }
 .job:hover { background: #EEF4FA; }
 .job .dept { font-size: 13px; font-weight: 700; color: var(--blue); }
 .job .role { font-size: 20px; font-weight: 700; color: var(--ink); }
 .job .meta { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted-2); }
 .job .meta span { color: var(--navy); font-size: 17px; }
-.careers-section { transition: background .9s ease; }
-.careers-section.flash { background: #FFF2B3; }
-.careers-section:has(> [data-careers-full]:not([hidden])) { padding: 96px 0; }
-.careers-section:has(> [data-careers-empty]:not([hidden])) { padding: 40px 0; }
-.careers-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
-.careers-empty .eyebrow { margin: 0; }
-.careers-empty span { font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.careers-section { padding: 64px 0 96px; }
+.jobs:not(:has(.job)), .jobs:has(.job) + .careers-empty { display: none; }
+.careers-empty { padding: 56px 32px; background: var(--white); text-align: center; }
+.careers-empty p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
+.careers-empty .careers-empty-title { margin-bottom: 8px; font-size: 20px; font-weight: 700; color: var(--ink); }
 
 /* ---------- Contact / footer ---------- */
 .contact { position: relative; overflow: hidden; background: var(--navy); color: var(--white); }
@@ -371,6 +365,9 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 .modal-head .chips { margin-bottom: 18px; }
 .modal-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--navy); margin-bottom: 8px; }
 .modal-head p { font-size: 15px; line-height: 1.7; color: var(--muted-2); }
+.modal-head .modal-contact { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; }
+.modal-contact a { font-weight: 600; color: var(--navy); text-decoration: none; }
+.modal-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .inq-form { display: flex; flex-direction: column; gap: 20px; padding: 28px 32px 32px; }
 .inq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: var(--navy); }
@@ -823,8 +820,8 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
 /* transform, not translate: the reveal holds translate on these cards */
 
 /* News: a short list still fills tall screens; the white section grows and the footer stays at the bottom */
-body[data-page="news"] { min-height: 100vh; display: flex; flex-direction: column; }
-body[data-page="news"] [data-news-list]:not([hidden]), body[data-page="news"] [data-news-detail]:not([hidden]) { flex: 1; }
+body[data-page="news"], body[data-page="careers"] { min-height: 100vh; display: flex; flex-direction: column; }
+body[data-page="careers"] .careers-section, body[data-page="news"] [data-news-list]:not([hidden]), body[data-page="news"] [data-news-detail]:not([hidden]) { flex: 1; }
 
 /* Home: one-screen hero, solutions section fits a 900px-tall screen */
 @media (min-width: 861px) {

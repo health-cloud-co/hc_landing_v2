@@ -434,7 +434,8 @@
     '<div class="modal-box">' +
     '<button type="button" class="modal-close" data-close aria-label="' + m.close + '">×</button>' +
     '<div class="modal-head"><svg class="chips-mark" width="50" height="10" viewBox="0 0 50 10" aria-hidden="true"><rect width="10" height="10" fill="#2E7CC4"/><rect x="14" width="10" height="10" fill="#E8391D"/><rect x="28" width="22" height="10" fill="#FFD400"/></svg>' +
-    '<h2>' + m.title + '</h2><p>' + m.intro + '</p></div>' +
+    '<h2>' + m.title + '</h2><p>' + m.intro + '</p>' +
+    '<p class="modal-contact"><a href="tel:033-1522-8930">033-1522-8930</a><a href="mailto:teo.lim@h-cloud.co.kr">teo.lim@h-cloud.co.kr</a></p></div>' +
     '<form class="inq-form" novalidate>' +
     '<div class="inq-grid">' +
     '<label class="field"><span>' + m.company + '<span class="req">*</span></span><input name="company" type="text" required placeholder="' + m.companyPh + '"></label>' +
@@ -703,31 +704,29 @@
   }
 
   /* ---------- Hash scroll on load (cross-page anchors) ---------- */
-  /* ---------- Careers flash (when navigated to #careers) ---------- */
-  function initCareersFlash() {
-    var sec = $('[data-careers]');
-    if (!sec) return;
-    var timer = null;
-    function flash() {
-      clearTimeout(timer);
-      sec.classList.add('flash');
-      timer = setTimeout(function () {
-        sec.classList.remove('flash');
-        // 강조가 끝나면 주소의 #careers를 지워 새로고침 때 다시 깜빡이지 않게 합니다.
-        if (location.hash === '#careers' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-      }, 1600);
-    }
-    window.addEventListener('hashchange', function () { if (location.hash === '#careers') flash(); });
-    $$('a[href$="#careers"]').forEach(function (a) { a.addEventListener('click', function () { flash(); }); });
-    if (location.hash === '#careers') setTimeout(flash, 100);
-  }
-
+  // The address keeps no #solution: a reload stays where the reader is instead of jumping back
   function initHashScroll() {
+    $$('a[href="#solution"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var sec = document.getElementById('solution');
+        if (!sec || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY });
+        // Focus moves along, as with a plain anchor; it also lets the menu dropdown close
+        sec.tabIndex = -1;
+        sec.style.outline = 'none';
+        sec.focus({ preventScroll: true });
+      });
+    });
     if (!location.hash || /^#post-/.test(location.hash)) return;
     var id = decodeURIComponent(location.hash.slice(1));
     var el = document.getElementById(id);
     if (!el) return;
-    setTimeout(function () { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY }); }, 50);
+    // Instant: clearing the address below would cut a smooth scroll short
+    setTimeout(function () { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }); }, 50);
+    if (id !== 'solution') return;
+    var clean = function () { setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); }, 100); };
+    if (document.readyState === 'complete') clean(); else window.addEventListener('load', clean);
   }
 
   /* ---------- Motion: scroll progress, reveal on enter, count-up ---------- */
@@ -799,6 +798,9 @@
     });
   }
 
+  // Careers used to be a section of the home page: send old /#careers links to its own page
+  if (location.hash === '#careers' && document.body.getAttribute('data-page') === 'home') location.replace('careers.html');
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
     initSliders();
@@ -808,7 +810,6 @@
     initProof();
     initNewsLatest();
     initNewsPage();
-    initCareersFlash();
     initHashScroll();
     initScrollProgress();
     initCountUp();

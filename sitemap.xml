@@ -49,6 +49,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://h-cloud.co.kr/en/solution-wellness.html"/>
     <lastmod>2026-10-30</lastmod>
   </url>
+  <url>
+    <loc>https://h-cloud.co.kr/careers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://h-cloud.co.kr/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://h-cloud.co.kr/en/careers.html"/>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://h-cloud.co.kr/en/careers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://h-cloud.co.kr/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://h-cloud.co.kr/en/careers.html"/>
+    <lastmod>2026-12-23</lastmod>
+  </url>
   <!-- news:start (tools/build-news.js 가 채웁니다) -->
   <url>
     <loc>https://h-cloud.co.kr/news/6.html</loc>
