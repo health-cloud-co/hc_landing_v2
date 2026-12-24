@@ -700,6 +700,7 @@ html[lang="en"] .proof-item .tag { flex-basis: 74px; }
   .nav-drop { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
   .nav .nav-drop > a { display: none; }
   .nav-drop::before { content: '솔루션'; display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--gray); padding: 4px 0 8px; }
+  html[lang="en"] .nav-drop::before { content: 'Solutions'; }
   .nav-menu, .nav-drop:hover .nav-menu, .nav-drop:focus-within .nav-menu { display: block; position: static; padding-top: 0; }
   .nav-menu-inner { width: 100%; box-shadow: none; background: transparent; padding: 0; gap: 0; }
   .nav-menu-inner a, .nav-menu-inner a:hover, .nav-menu-inner a.current { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; background: transparent; }
